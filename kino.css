@@ -1,0 +1,31 @@
+html{background:#142222;color:#f6f1e7}
+body{margin:0 auto;padding:2.2% 4.2% 0;max-width:1500px;font:24px Arial,sans-serif}
+header{padding:0 0 18px;border-bottom:2px solid #bdc4b9;white-space:nowrap}
+a{color:#f6f1e7}
+.logo{display:inline-block;font-size:44px;font-weight:bold;text-decoration:none;vertical-align:middle;padding:0 4% 0 0;margin-right:3%;border-right:1px solid #bdc4b9}
+nav{display:inline-block;vertical-align:middle}
+button{font:bold 24px Arial,sans-serif;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 14px}
+button.active{color:#ffbf57}
+button:focus,a:focus,input:focus{outline:3px solid #ffbf57}
+h1{margin:15px 0 13px;font:bold 46px Georgia,serif}
+.section-title h1,.section-title div{display:inline-block;vertical-align:middle}
+#search{margin-left:18px}input{width:245px;font:21px Arial,sans-serif;padding:8px;background:#203632;color:#fff;border:1px solid #afbbae}
+.cards{font-size:0}
+.card{box-sizing:border-box;width:23.4%;display:inline-block;vertical-align:top;margin-right:2.1%;text-align:left;padding:0;border:0;word-wrap:break-word;outline:0}
+.card:nth-child(4n){margin-right:0}
+.card-art{position:relative;display:block;height:0;padding-bottom:112%;overflow:hidden;border:3px solid transparent;background:#304542}
+.card-art img{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.card:focus{outline:0}.card:focus .card-art,.card:hover .card-art{border-color:#ffbf57}
+.card-title{font:bold 25px Georgia,serif;display:block;margin:8px 3px 4px}
+.card-note{font:16px Arial,sans-serif;color:#ccd2c7;display:block;margin:0 3px 5px}
+footer{border-top:2px solid #bdc4b9;padding:11px 0;margin-top:19px;color:#e4dfd4;font-size:17px}
+footer span{color:#ffbf57;padding:0 7px}
+.hidden{display:none!important}
+#detail p{font-size:18px;margin:8px 0}
+#episodes button,#actions button,#actions a{display:inline-block;background:#263d38;font-size:18px;padding:8px 12px;margin:5px 8px 4px 0}
+.screen{position:relative;margin:12px 0 8px;max-width:850px}.screen:empty{display:none}
+.screen video,.screen iframe{width:100%;max-height:54vh;background:#000;border:0}
+.screen iframe{height:48vh}
+.caption{position:absolute;bottom:14%;left:6%;width:88%;text-align:center;color:#fff;text-shadow:1px 2px 3px #000;font:bold 23px Arial,sans-serif;pointer-events:none}
+#feedback{color:#ffbf57;min-height:1.1em}
+@media(max-width:800px){body{padding-top:13px;font-size:17px}.logo{font-size:33px}header{padding-bottom:11px}nav button{font-size:17px;padding:6px 7px}h1{font-size:35px}.card-title{font-size:18px}.card-note{font-size:13px}.card-art{padding-bottom:105%}footer{font-size:13px;margin-top:13px}.caption{font-size:16px}}

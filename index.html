@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кинозал</title><link rel="stylesheet" href="kino.css"></head>
+<body>
+<header><a id="home" class="logo" href="./">Кинозал</a><nav id="tabs" aria-label="Каталог">
+<button type="button" data-filter="all" class="active">Все</button>
+<button type="button" data-filter="movie">Фильмы</button>
+<button type="button" data-filter="series">Сериалы</button>
+<button id="find" type="button">Поиск</button>
+</nav></header>
+<main>
+  <section id="library">
+    <div class="section-title"><h1 id="heading">Смотреть</h1>
+      <div id="search" class="hidden"><label for="query">Название</label> <input id="query" type="search" autocomplete="off"></div>
+    </div>
+    <div id="cards" class="cards" aria-label="Подборка фильмов"></div>
+    <p id="empty" class="hidden">Ничего не найдено. Попробуйте другое название.</p>
+  </section>
+  <section id="detail" class="hidden">
+    <h1 id="title"></h1><p id="description"></p>
+    <div id="episodes"></div>
+    <div id="screen" class="screen"></div>
+    <p id="feedback" aria-live="polite"></p>
+    <div id="actions">
+      <button id="play" type="button">Смотреть</button>
+      <button id="pause" type="button" class="hidden">Пауза</button>
+      <button id="back" type="button">В каталог</button>
+      <a id="source" href="#">Источник</a>
+    </div>
+  </section>
+</main>
+<footer>Стрелки — выбор <span>·</span> OK — открыть <span>·</span> Назад — в каталог</footer>
+<script src="captions.js"></script><script src="kino.js"></script>
+</body></html>

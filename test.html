@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Кинозал — проверка LG</title>
+<style>
+body{margin:0;padding:30px 5%;background:#142222;color:#fff;font:22px Arial,sans-serif}
+h1{margin:0 0 8px;font-size:38px}p{margin:8px 0 16px}
+video{display:block;width:480px;height:270px;background:#000;margin:14px 0}
+button{background:#254849;color:#fff;border:3px solid #52706b;padding:10px 16px;margin:0 12px 0 0;font:inherit}
+button:focus{outline:3px solid #fbc579;border-color:#fbc579}
+#status{color:#fbc579}
+</style>
+</head><body>
+<h1>Кинозал</h1><p>Проверка видео на LG NetCast</p>
+<button id="play" type="button">Запустить MP4</button>
+<button id="native" type="button">Плеер LG</button>
+<button id="stop" type="button">Пауза</button>
+<video id="video" preload="none" controls>
+<source src="test.mp4" type="video/mp4">
+</video>
+<object id="lgPlayer" type="application/x-netcast-av" width="480" height="270"
+        data="test.mp4" autostart="false" style="display:none"></object>
+<p id="status" aria-live="polite">Загрузка страницы</p>
+<script>
+(function () {
+    var video = document.getElementById('video');
+    var status = document.getElementById('status');
+    var play = document.getElementById('play');
+    var native = document.getElementById('native');
+    var lg = document.getElementById('lgPlayer');
+    var stop = document.getElementById('stop');
+    var buttons = [play, native, stop];
+    var focusIndex = 0;
+    var nativeActive = false;
+    var sent = {};
+    var signals = [];
+    function report(message, event) {
+        status.innerHTML = message;
+        if (!sent[event] && location.search === '?test=1') {
+            sent[event] = true;
+            var signal = new Image();
+            signals.push(signal);
+            signal.src = '/signal.gif?stage=' + event;
+        }
+    }
+    play.onclick = function () {
+        report('Открываю MP4…', 'play-click');
+        nativeActive = false;
+        lg.style.display = 'none';
+        video.style.display = 'block';
+        try { video.play(); } catch (error) { report('Вызов play() завершился ошибкой', 'play-exception'); }
+        window.setTimeout(function () {
+            if (video.currentTime === 0 && !nativeActive) {
+                report('HTML5: ожидание. Состояние ' + video.readyState + '/' + video.networkState,
+                    'html5-state-' + video.readyState + '-' + video.networkState);
+            }
+        }, 6000);
+    };
+    native.onclick = function () {
+        nativeActive = true;
+        video.pause();
+        video.style.display = 'none';
+        lg.style.display = 'block';
+        report('Проверяю встроенный плеер LG…', 'lg-click');
+        try {
+            lg.onPlayStateChange = function () {
+                report('Плеер LG: состояние ' + lg.playState, 'lg-state-' + lg.playState);
+            };
+            lg.data = location.protocol + '//' + location.host + '/test.mp4';
+            lg.play(1);
+            window.setTimeout(function () {
+                report('Плеер LG: позиция ' + lg.playPosition, 'lg-probe-' + Math.floor((lg.playPosition || 0) / 1000));
+            }, 4500);
+        } catch (error) {
+            report('Веб-браузер не предоставил API плеера LG', 'lg-plugin-unavailable');
+        }
+    };
+    stop.onclick = function () { if (nativeActive) { lg.play(0); } else { video.pause(); } };
+    video.onloadedmetadata = function () { report('Видео загружено', 'metadata'); };
+    video.onplaying = function () { report('Воспроизведение', 'playing'); };
+    video.ontimeupdate = function () {
+        if (video.currentTime >= 2) { report('Позиция ' + Math.floor(video.currentTime) + ' с', 'progress'); }
+    };
+    video.onpause = function () { if (!video.ended) { report('Пауза', 'pause'); } };
+    video.onended = function () { report('Тестовый ролик завершён', 'ended'); };
+    video.onerror = function () {
+        var code = video.error && video.error.code;
+        report('Ошибка видео ' + (code || ''), 'media-error-' + (code || 'unknown'));
+    };
+    document.onkeydown = function (event) {
+        event = event || window.event;
+        var code = event.keyCode;
+        if (code === 37 || code === 38 || code === 39 || code === 40) {
+            focusIndex = (focusIndex + (code === 37 || code === 38 ? 2 : 1)) % buttons.length;
+            buttons[focusIndex].focus();
+            return false;
+        }
+        if (code === 13 && buttons.indexOf(document.activeElement) !== -1) {
+            document.activeElement.onclick();
+            return false;
+        }
+    };
+    play.focus();
+    report('Готово. Нажмите OK', 'es5-ready');
+}());
+</script></body></html>
